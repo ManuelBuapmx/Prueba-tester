@@ -21,3 +21,8 @@ button.primary { background: #2563eb; border-color: #2563eb; }
   justify-content: center; opacity: .85; transition: opacity .3s; }
 #toolbar.hide { opacity: 0; pointer-events: none; }
 #toolbar button { padding: 8px 12px; font-size: 14px; background: rgba(0,0,0,.6); }
+.item { display: flex; align-items: center; gap: 6px; padding: 8px; margin: 6px 0; background: #1c1c1c; border-radius: 10px; border-left: 4px solid #444; }
+.item.ok { border-left-color: #22c55e; } .item.bad { border-left-color: #ef4444; background: #2a1818; }
+.item .lbl { flex: 1; font-size: 15px; } .item button { padding: 8px 10px; font-size: 14px; }
+.summary { background: #222; padding: 10px; border-radius: 10px; } .summary button { padding: 4px 8px; font-size: 13px; margin-left: 8px; }
+h3 { margin: 16px 0 4px; color: #aaa; font-size: 14px; text-transform: uppercase; }

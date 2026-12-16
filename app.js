@@ -280,11 +280,40 @@ function info() {
   $("info").innerHTML = Object.entries(rows).map(([k, v]) => `<div><b>${k}:</b> ${String(v).replace(/</g, "&lt;")}</div>`).join("");
 }
 
-$("tests").innerHTML = Object.entries(tests).map(([id, t]) => `<button data-id="${id}">${t.name}</button>`).join("");
-$("tests").addEventListener("click", (e) => e.target.dataset.id && open(e.target.dataset.id));
+const MANUAL = {
+  buttons: "🔘 Botones físicos: encendido, volumen +/−",
+  mic: "🎤 Micrófono: graba una nota de voz y escúchala",
+  call: "📞 Llamada, SIM y señal móvil",
+  wifi: "📶 Wi‑Fi y Bluetooth conectan bien",
+  charge: "⚡ Puerto de carga y carga rápida",
+  fingerprint: "🔐 Huella / reconocimiento facial",
+  gps: "📍 GPS: ubicación correcta en un mapa",
+  flash: "🔦 Linterna / flash de la cámara",
+  speaker: "📢 Altavoz de llamada (auricular) y jack/USB audio",
+  heat: "🌡️ Sin calentamiento anormal ni golpes/rayones",
+};
+const results = JSON.parse(localStorage.getItem("pt-results") || "{}");
+function mark(id, val) { results[id] = val; localStorage.setItem("pt-results", JSON.stringify(results)); renderList(); }
+function renderList() {
+  const row = (id, label, canRun) => `<div class="item ${results[id] || ""}"><span class="lbl">${label}</span>
+    ${canRun ? `<button data-run="${id}">Probar</button>` : ""}<button data-ok="${id}">✅</button><button data-bad="${id}">❌</button></div>`;
+  const ids = [...Object.keys(tests), ...Object.keys(MANUAL)];
+  const done = ids.filter((i) => results[i]).length, bad = ids.filter((i) => results[i] === "bad").length;
+  $("tests").innerHTML = `<div class="summary">Progreso: ${done}/${ids.length} · Fallos: ${bad} <button data-reset="1">Reiniciar</button></div>
+    <h3>Pruebas en pantalla</h3>${Object.entries(tests).map(([i, t]) => row(i, t.name, true)).join("")}
+    <h3>Pruebas manuales</h3>${Object.entries(MANUAL).map(([i, l]) => row(i, l, false)).join("")}`;
+}
+$("tests").addEventListener("click", (e) => {
+  const d = e.target.dataset;
+  if (d.run) open(d.run); else if (d.ok) mark(d.ok, "ok"); else if (d.bad) mark(d.bad, "bad");
+  else if (d.reset && confirm("¿Borrar resultados?")) { for (const k in results) delete results[k]; mark("_", undefined); }
+});
+renderList();
 $("btn-fs").onclick = $("t-fs").onclick = fullscreen;
 $("btn-share").onclick = $("t-share").onclick = share;
 $("t-back").onclick = () => close();
+$("t-ok").onclick = () => { mark(current, "ok"); step(1); };
+$("t-bad").onclick = () => { mark(current, "bad"); step(1); };
 $("t-prev").onclick = () => step(-1);
 $("t-next").onclick = () => step(1);
 stage.addEventListener("pointerdown", poke);
