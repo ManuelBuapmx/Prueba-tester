@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#111111">
+<title>Prueba Tester – Probador universal de teléfonos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="menu">
+  <h1>📱 Prueba Tester</h1>
+  <p class="sub">Probador universal de teléfonos nuevos</p>
+  <div class="row">
+    <button id="btn-fs" class="primary">⛶ Pantalla completa</button>
+    <button id="btn-share">🔗 Generar URL</button>
+  </div>
+  <p id="share-out" hidden></p>
+  <div id="tests" class="grid"></div>
+  <section id="info"></section>
+</main>
+
+<section id="stage" hidden>
+  <canvas id="canvas"></canvas>
+  <div id="overlay"></div>
+  <div id="toolbar">
+    <button id="t-back">← Menú</button>
+    <button id="t-prev">‹</button>
+    <button id="t-next">›</button>
+    <button id="t-fs">⛶</button>
+    <button id="t-share">🔗</button>
+  </div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #111; color: #eee; font-family: system-ui, sans-serif; }
+body { overscroll-behavior: none; }
+#menu { padding: 16px; max-width: 700px; margin: 0 auto; }
+h1 { margin: 8px 0 0; }
+.sub { color: #999; margin-top: 4px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+button { background: #2a2a2a; color: #fff; border: 1px solid #444; border-radius: 10px; padding: 12px 14px; font-size: 16px; }
+button.primary { background: #2563eb; border-color: #2563eb; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+#share-out { word-break: break-all; background: #222; padding: 8px; border-radius: 8px; font-size: 14px; }
+#info { margin-top: 16px; font-size: 14px; color: #bbb; line-height: 1.6; }
+#info b { color: #fff; }
+#stage { position: fixed; inset: 0; background: #000; touch-action: none; user-select: none; }
+#stage[hidden], [hidden] { display: none !important; }
+#canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 16px; font-size: 18px; pointer-events: none; white-space: pre-line; text-shadow: 0 0 4px #000, 0 0 8px #000; }
+#overlay button { pointer-events: auto; }
+#toolbar { position: absolute; top: env(safe-area-inset-top, 0); left: 0; right: 0; display: flex; gap: 6px; padding: 6px;
+  justify-content: center; opacity: .85; transition: opacity .3s; }
+#toolbar.hide { opacity: 0; pointer-events: none; }
+#toolbar button { padding: 8px 12px; font-size: 14px; background: rgba(0,0,0,.6); }
