@@ -18,11 +18,14 @@ button.primary { background: #2563eb; border-color: #2563eb; }
   padding: 16px; font-size: 18px; pointer-events: none; white-space: pre-line; text-shadow: 0 0 4px #000, 0 0 8px #000; }
 #overlay button { pointer-events: auto; }
 #toolbar { position: absolute; top: env(safe-area-inset-top, 0); left: 0; right: 0; display: flex; gap: 6px; padding: 6px;
-  justify-content: center; opacity: .85; transition: opacity .3s; }
-#toolbar.hide { opacity: 0; pointer-events: none; }
+  justify-content: center; flex-wrap: wrap; z-index: 5; opacity: .9; transition: opacity .3s; }
+#toolbar.hide { opacity: .25; }
 #toolbar button { padding: 8px 12px; font-size: 14px; background: rgba(0,0,0,.6); }
 .item { display: flex; align-items: center; gap: 6px; padding: 8px; margin: 6px 0; background: #1c1c1c; border-radius: 10px; border-left: 4px solid #444; }
 .item.ok { border-left-color: #22c55e; } .item.bad { border-left-color: #ef4444; background: #2a1818; }
 .item .lbl { flex: 1; font-size: 15px; } .item button { padding: 8px 10px; font-size: 14px; }
 .summary { background: #222; padding: 10px; border-radius: 10px; } .summary button { padding: 4px 8px; font-size: 13px; margin-left: 8px; }
 h3 { margin: 16px 0 4px; color: #aaa; font-size: 14px; text-transform: uppercase; }
+#result { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0)); z-index: 5; }
+#result button { flex: 1; font-size: 20px; padding: 18px 8px; background: rgba(0,0,0,.75); border-width: 2px; }
+#t-ok { border-color: #22c55e; } #t-bad { border-color: #ef4444; }
