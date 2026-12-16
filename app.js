@@ -202,7 +202,8 @@ const tests = {
       const base = "https://speed.cloudflare.com/__down?bytes=";
       const run = async () => {
         lines = [`En línea: ${navigator.onLine ? "sí" : "no"}`,
-          net ? `Tipo: ${net.effectiveType || "?"} · estimado ${net.downlink || "?"} Mbps` : "Tipo de red: no disponible"];
+          net ? `Conexión: ${{ wifi: "Wi‑Fi", cellular: "Datos móviles", ethernet: "Ethernet", bluetooth: "Bluetooth", none: "ninguna" }[net.type] || "no informada"} · calidad ${net.effectiveType || "?"} · estimado ${net.downlink || "?"} Mbps` : "Tipo de red: no disponible",
+          "Nota: la web no puede detectar la SIM. Sin SIM, prueba con Wi‑Fi."];
         show();
         try {
           const p = [];
@@ -313,7 +314,7 @@ function info() {
 const MANUAL = {
   buttons: "🔘 Botones físicos: encendido, volumen +/−",
   mic: "🎤 Micrófono: graba una nota de voz y escúchala",
-  call: "📞 Llamada, SIM y señal móvil",
+  call: "📞 Llamada, SIM y señal móvil (omitir si no hay SIM)",
   wifi: "📶 Wi‑Fi y Bluetooth conectan bien",
   charge: "⚡ Puerto de carga y carga rápida",
   fingerprint: "🔐 Huella / reconocimiento facial",
