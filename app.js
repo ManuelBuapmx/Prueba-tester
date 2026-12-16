@@ -192,6 +192,36 @@ const tests = {
       return () => { stream && stream.getTracks().forEach((t) => t.stop()); v.remove(); off(); sw(); };
     },
   },
+  network: {
+    name: "🌐 Prueba de red",
+    start() {
+      fill("#111", ""); overlay.style.color = "#fff";
+      let alive = true, lines = [];
+      const net = navigator.connection;
+      const show = () => { overlay.textContent = lines.join("\n"); };
+      const base = "https://speed.cloudflare.com/__down?bytes=";
+      const run = async () => {
+        lines = [`En línea: ${navigator.onLine ? "sí" : "no"}`,
+          net ? `Tipo: ${net.effectiveType || "?"} · estimado ${net.downlink || "?"} Mbps` : "Tipo de red: no disponible"];
+        show();
+        try {
+          const p = [];
+          for (let i = 0; i < 4; i++) { const t = performance.now(); await fetch(base + "0&r=" + Math.random(), { cache: "no-store" }); p.push(performance.now() - t); }
+          lines.push(`Latencia: ${Math.round(Math.min(...p))} ms (mín.) · ${Math.round(p.reduce((a, b) => a + b) / p.length)} ms (prom.)`);
+          show();
+          lines.push("Midiendo descarga…"); show();
+          const t = performance.now();
+          const buf = await (await fetch(base + "10000000&r=" + Math.random(), { cache: "no-store" })).arrayBuffer();
+          const mbps = (buf.byteLength * 8) / ((performance.now() - t) / 1000) / 1e6;
+          lines[lines.length - 1] = `Descarga: ${mbps.toFixed(1)} Mbps`;
+        } catch (e) { lines.push("Error en la prueba (¿sin internet?): " + e.message); }
+        lines.push("\nToca para repetir"); if (alive) show();
+      };
+      run();
+      const off = on(canvas, "click", run);
+      return () => { alive = false; off(); };
+    },
+  },
   battery: {
     name: "🔋 Batería / red",
     start() {
