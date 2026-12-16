@@ -359,3 +359,22 @@ info();
 route();
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+function luhn(n) {
+  let sum = 0;
+  for (let i = 0; i < n.length; i++) {
+    let d = +n[n.length - 1 - i];
+    if (i % 2) { d *= 2; if (d > 9) d -= 9; }
+    sum += d;
+  }
+  return sum % 10 === 0;
+}
+$("imei-in").addEventListener("input", (e) => {
+  const v = e.target.value.replace(/\D/g, "").slice(0, 15);
+  e.target.value = v;
+  const out = $("imei-out"), a = $("imei-a"), b = $("imei-b");
+  if (v.length < 15) { out.textContent = v ? `Faltan ${15 - v.length} dígitos` : ""; a.removeAttribute("href"); b.removeAttribute("href"); return; }
+  out.textContent = luhn(v) ? "✅ IMEI con formato válido. Verifica ahora el reporte en los enlaces." : "❌ IMEI inválido (revisa los dígitos).";
+  a.href = "https://www.imei.info/?imei=" + v;
+  b.href = "https://www.google.com/search?q=" + encodeURIComponent("consultar IMEI reporte de robo registro oficial");
+});
